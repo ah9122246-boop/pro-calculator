@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Finance & Profit Calculator</title>
+<style>
+  body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding: 15px; }
+  .wrap { max-width: 500px; margin: auto; background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
+  h2 { color: #38bdf8; text-align: center; margin-top: 0; }
+  .ad { background: #0f172a; border: 1px dashed #64748b; padding: 12px; text-align: center; color: #94a3b8; margin: 12px 0; border-radius: 6px; font-size: 13px; }
+  select, input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; font-size: 16px; box-sizing: border-box; }
+  select, input { background: #0f172a; color: #fff; }
+  button { background: #22c55e; color: #052e16; font-weight: bold; border: none; cursor: pointer; }
+  .res { background: #0f172a; padding: 15px; border-radius: 8px; margin-top: 12px; text-align: center; font-size: 18px; color: #38bdf8; border: 1px solid #334155; }
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <h2>Smart Finance & Profit Hub</h2>
+  <div class="ad">Top Ad Space (Paste Adsterra / AdSense Code)</div>
+
+  <select id="tool" onchange="updateLabels()">
+    <option value="profit">1. Business Profit & Margin Calculator</option>
+    <option value="discount">2. Shopping Discount Calculator</option>
+    <option value="emi">3. Loan / Installment (EMI) Calculator</option>
+  </select>
+
+  <input type="number" id="num1" placeholder="Enter Cost Price (خرید قیمت)">
+  <input type="number" id="num2" placeholder="Enter Selling Price (فروخت قیمت)">
+  <input type="number" id="num3" placeholder="Months (صرف قرض کے لیے)" style="display:none;">
+
+  <button onclick="calculate()">Calculate Now</button>
+
+  <div class="res" id="output">Result will appear here</div>
+  <div class="ad">Bottom Ad Space (Paste Affiliate / Ad Code)</div>
+</div>
+
+<script>
+function updateLabels() {
+  var t = document.getElementById("tool").value;
+  var n1 = document.getElementById("num1");
+  var n2 = document.getElementById("num2");
+  var n3 = document.getElementById("num3");
+  n3.style.display = "none";
+
+  if (t === "profit") {
+    n1.placeholder = "Enter Cost Price (خرید قیمت)";
+    n2.placeholder = "Enter Selling Price (فروخت قیمت)";
+  } else if (t === "discount") {
+    n1.placeholder = "Enter Original Price (اصل قیمت)";
+    n2.placeholder = "Enter Discount % (ڈسکاؤنٹ فیصد)";
+  } else if (t === "emi") {
+    n1.placeholder = "Enter Loan Amount (قرض کی رقم)";
+    n2.placeholder = "Enter Yearly Interest % (سالانہ شرح)";
+    n3.style.display = "block";
+  }
+}
+
+function calculate() {
+  var t = document.getElementById("tool").value;
+  var a = parseFloat(document.getElementById("num1").value);
+  var b = parseFloat(document.getElementById("num2").value);
+  var c = parseFloat(document.getElementById("num3").value);
+  var out = document.getElementById("output");
+
+  if (isNaN(a) || isNaN(b)) {
+    out.innerHTML = "Please enter valid numbers!";
+    return;
+  }
+
+  if (t === "profit") {
+    var profit = b - a;
+    var margin = ((profit / a) * 100).toFixed(2);
+    out.innerHTML = "Profit: <b>" + profit + "</b> (" + margin + "%)";
+  } else if (t === "discount") {
+    var saved = (a * b) / 100;
+    var finalPrice = a - saved;
+    out.innerHTML = "Final Price: <b>" + finalPrice + "</b> (Saved: " + saved + ")";
+  } else if (t === "emi") {
+    if (isNaN(c) || c <= 0) { out.innerHTML = "Enter valid months!"; return; }
+    var total = a + (a * (b / 100) * (c / 12));
+    var monthly = (total / c).toFixed(2);
+    out.innerHTML = "Monthly Installment: <b>" + monthly + "</b><br>Total Payable: " + total.toFixed(2);
+  }
+}
+</script>
+
+</body>
+</html>
