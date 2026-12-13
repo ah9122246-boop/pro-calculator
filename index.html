@@ -1,35 +1,32 @@
-<!DOCTYPE html>
+!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Smart Finance & Profit Calculator</title>
+<title>Pro All-in-One Calculator</title>
 <style>
   body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding: 15px; }
   .wrap { max-width: 500px; margin: auto; background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; }
-  h2 { color: #38bdf8; text-align: center; margin-top: 0; }
+  h2, h3 { color: #38bdf8; text-align: center; margin-top: 0; }
+  h3 { font-size: 18px; border-top: 1px solid #334155; padding-top: 15px; margin-top: 20px; text-align: left; }
   .ad { display: flex; justify-content: center; align-items: center; margin: 12px 0; min-height: 250px; overflow: hidden; }
-  select, input, button { width: 100%; padding: 12px; margin: 8px 0; border-radius: 8px; border: 1px solid #475569; font-size: 16px; box-sizing: border-box; }
-  select, input { background: #0f172a; color: #fff; }
-  button { background: #22c55e; color: #052e16; font-weight: bold; border: none; cursor: pointer; }
-  .res { background: #0f172a; padding: 15px; border-radius: 8px; margin-top: 12px; text-align: center; font-size: 18px; color: #38bdf8; border: 1px solid #334155; }
+  select, input, textarea, .btn { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; font-size: 15px; box-sizing: border-box; background: #0f172a; color: #fff; }
+  .btn { background: #22c55e; color: #052e16; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
+  .res { background: #0f172a; padding: 15px; border-radius: 8px; margin-top: 10px; text-align: center; font-size: 17px; color: #38bdf8; border: 1px solid #334155; }
+  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
+  .sb { padding: 12px 5px; font-size: 15px; font-weight: bold; border: none; border-radius: 6px; background: #334155; color: #fff; cursor: pointer; }
+  .op { background: #0284c7; } .eq { background: #22c55e; color: #052e16; grid-column: span 2; } .clr { background: #ef4444; }
+  #disp { text-align: right; font-size: 20px; font-weight: bold; }
+  .c-item { background: #0f172a; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 3px solid #38bdf8; font-size: 14px; }
 </style>
 </head>
 <body>
-
 <div class="wrap">
-  <h2>Smart Finance & Profit Hub</h2>
-  
+  <h2>Pro All-in-One Calculator</h2>
   <div class="ad" id="ad-box">
     <script>
       var k = 'b4eb81e329829747f361ac76cce8ae47';
-      atOptions = {
-        'key' : k,
-        'format' : 'iframe',
-        'height' : 250,
-        'width' : 300,
-        'params' : {}
-      };
+      atOptions = { 'key': k, 'format': 'iframe', 'height': 250, 'width': 300, 'params': {} };
       var s = document.createElement('script');
       s.setAttribute('data-cfasync', 'false');
       s.src = 'https://bicea.org' + k;
@@ -37,70 +34,112 @@
     </script>
   </div>
 
-  <select id="tool" onchange="updateLabels()">
-    <option value="profit">1. Business Profit & Margin Calculator</option>
-    <option value="discount">2. Shopping Discount Calculator</option>
-    <option value="emi">3. Loan / Installment (EMI) Calculator</option>
+  <select id="tool" onchange="sw()">
+    <option value="sci">1. Scientific Calculator (سائنسی کیلکولیٹر)</option>
+    <option value="zakat">2. Zakat Calculator (زکوٰۃ)</option>
+    <option value="age">3. Age Calculator (عمر)</option>
+    <option value="fuel">4. Fuel Cost Calculator (پیٹرول خرچ)</option>
+    <option value="profit">5. Business Profit (منافع)</option>
+    <option value="disc">6. Discount Calculator (ڈسکاؤنٹ)</option>
+    <option value="emi">7. Loan / EMI Calculator (قسط)</option>
   </select>
 
-  <input type="number" id="num1" placeholder="Enter Cost Price">
-  <input type="number" id="num2" placeholder="Enter Selling Price">
-  <input type="number" id="num3" placeholder="Months (For Loan Only)" style="display:none;">
+  <div id="sci-p">
+    <input type="text" id="disp" readonly placeholder="0">
+    <div class="grid">
+      <button class="sb clr" onclick="disp.value=''">C</button>
+      <button class="sb clr" onclick="disp.value=disp.value.slice(0,-1)">⌫</button>
+      <button class="sb op" onclick="fn('sin')">sin</button>
+      <button class="sb op" onclick="fn('cos')">cos</button>
+      <button class="sb op" onclick="fn('tan')">tan</button>
+      <button class="sb op" onclick="fn('sqrt')">√</button>
+      <button class="sb op" onclick="fn('sq')">x²</button>
+      <button class="sb op" onclick="disp.value+='/'">÷</button>
+      <button class="sb" onclick="disp.value+='7'">7</button>
+      <button class="sb" onclick="disp.value+='8'">8</button>
+      <button class="sb" onclick="disp.value+='9'">9</button>
+      <button class="sb op" onclick="disp.value+='*'">×</button>
+      <button class="sb" onclick="disp.value+='4'">4</button>
+      <button class="sb" onclick="disp.value+='5'">5</button>
+      <button class="sb" onclick="disp.value+='6'">6</button>
+      <button class="sb op" onclick="disp.value+='-'">−</button>
+      <button class="sb" onclick="disp.value+='1'">1</button>
+      <button class="sb" onclick="disp.value+='2'">2</button>
+      <button class="sb" onclick="disp.value+='3'">3</button>
+      <button class="sb op" onclick="disp.value+='+'">+</button>
+      <button class="sb" onclick="disp.value+='0'">0</button>
+      <button class="sb" onclick="disp.value+='.'">.</button>
+      <button class="sb eq" onclick="eq()">=</button>
+    </div>
+  </div>
 
-  <button onclick="calculate()">Calculate Now</button>
+  <div id="std-p" style="display:none;">
+    <input type="number" id="n1" placeholder="Value 1">
+    <input type="date" id="dob" style="display:none;">
+    <input type="number" id="n2" placeholder="Value 2">
+    <input type="number" id="n3" placeholder="Value 3" style="display:none;">
+    <button class="btn" onclick="calc()">Calculate Now</button>
+    <div class="res" id="out">Result will appear here</div>
+  </div>
 
-  <div class="res" id="output">Result will appear here</div>
+  <h3>Feedback & Comments (اپنی رائے دیں)</h3>
+  <input type="text" id="cn" placeholder="Your Name (نام)">
+  <textarea id="ct" rows="2" placeholder="Write suggestion or feedback... (اپنا مشورہ لکھیں)"></textarea>
+  <button class="btn" onclick="addC()">Post Comment</button>
+  <div id="clist"><div class="c-item"><b>Admin:</b> Tell us what new calculator we should add!</div></div>
 </div>
 
 <script>
-function updateLabels() {
-  var t = document.getElementById("tool").value;
-  var n1 = document.getElementById("num1");
-  var n2 = document.getElementById("num2");
-  var n3 = document.getElementById("num3");
-  n3.style.display = "none";
-
-  if (t === "profit") {
-    n1.placeholder = "Enter Cost Price";
-    n2.placeholder = "Enter Selling Price";
-  } else if (t === "discount") {
-    n1.placeholder = "Enter Original Price";
-    n2.placeholder = "Enter Discount %";
-  } else if (t === "emi") {
-    n1.placeholder = "Enter Loan Amount";
-    n2.placeholder = "Enter Yearly Interest %";
-    n3.style.display = "block";
-  }
+function sw() {
+  var t = tool.value;
+  out.innerHTML = "Result will appear here";
+  n1.value = n2.value = n3.value = "";
+  sci-p.style.display = (t === "sci") ? "block" : "none";
+  std-p.style.display = (t === "sci") ? "none" : "block";
+  n1.style.display = (t === "age") ? "none" : "block";
+  dob.style.display = (t === "age") ? "block" : "none";
+  n2.style.display = (t === "zakat" || t === "age") ? "none" : "block";
+  n3.style.display = (t === "fuel" || t === "emi") ? "block" : "none";
+  if (t === "zakat") n1.placeholder = "Total Cash/Gold Value (کل مالیت)";
+  if (t === "fuel") { n1.placeholder = "Distance KM (فاصلہ)"; n2.placeholder = "Average KM/L (ایوریج)"; n3.placeholder = "Petrol Price (قیمت)"; }
+  if (t === "profit") { n1.placeholder = "Cost Price (خرید قیمت)"; n2.placeholder = "Selling Price (فروخت قیمت)"; }
+  if (t === "disc") { n1.placeholder = "Original Price (اصل قیمت)"; n2.placeholder = "Discount % (ڈسکاؤنٹ)"; }
+  if (t === "emi") { n1.placeholder = "Loan Amount (قرض)"; n2.placeholder = "Yearly Interest % (شرح)"; n3.placeholder = "Months (مہینے)"; }
 }
-
-function calculate() {
-  var t = document.getElementById("tool").value;
-  var a = parseFloat(document.getElementById("num1").value);
-  var b = parseFloat(document.getElementById("num2").value);
-  var c = parseFloat(document.getElementById("num3").value);
-  var out = document.getElementById("output");
-
-  if (isNaN(a) || isNaN(b)) {
-    out.innerHTML = "Please enter valid numbers!";
-    return;
-  }
-
-  if (t === "profit") {
-    var profit = b - a;
-    var margin = ((profit / a) * 100).toFixed(2);
-    out.innerHTML = "Profit: <b>" + profit + "</b> (" + margin + "%)";
-  } else if (t === "discount") {
-    var saved = (a * b) / 100;
-    var finalPrice = a - saved;
-    out.innerHTML = "Final Price: <b>" + finalPrice + "</b> (Saved: " + saved + ")";
-  } else if (t === "emi") {
-    if (isNaN(c) || c <= 0) { out.innerHTML = "Enter valid months!"; return; }
-    var total = a + (a * (b / 100) * (c / 12));
-    var monthly = (total / c).toFixed(2);
-    out.innerHTML = "Monthly Installment: <b>" + monthly + "</b><br>Total Payable: " + total.toFixed(2);
-  }
+function calc() {
+  var t = tool.value, a = +n1.value, b = +n2.value, c = +n3.value;
+  if (t === "zakat") out.innerHTML = a > 0 ? "Zakat (2.5%): <b>" + (a * 0.025).toFixed(2) + "</b>" : "Enter valid amount!";
+  else if (t === "age") {
+    if (!dob.value) return out.innerHTML = "Select birth date!";
+    var d1 = new Date(dob.value), d2 = new Date(), y = d2.getFullYear() - d1.getFullYear(), m = d2.getMonth() - d1.getMonth(), d = d2.getDate() - d1.getDate();
+    if (d < 0) { m--; d += 30; } if (m < 0) { y--; m += 12; }
+    out.innerHTML = "Age: <b>" + y + " Years, " + m + " Months, " + d + " Days</b>";
+  } else if (t === "fuel") out.innerHTML = b > 0 ? "Fuel: <b>" + (a/b).toFixed(2) + " L</b> | Cost: <b>" + ((a/b)*c).toFixed(2) + "</b>" : "Invalid input!";
+  else if (t === "profit") out.innerHTML = "Profit: <b>" + (b - a) + "</b> (" + (((b-a)/a)*100).toFixed(1) + "%)";
+  else if (t === "disc") out.innerHTML = "Final Price: <b>" + (a - (a*b/100)) + "</b> (Saved: " + (a*b/100) + ")";
+  else if (t === "emi") { var tot = a + (a*(b/100)*(c/12)); out.innerHTML = c > 0 ? "Monthly: <b>" + (tot/c).toFixed(2) + "</b> | Total: " + tot.toFixed(2) : "Invalid months!"; }
 }
+function fn(f) {
+  var v = +disp.value; if (isNaN(v)) return;
+  if (f === "sin") disp.value = Math.sin(v * Math.PI / 180).toFixed(4);
+  if (f === "cos") disp.value = Math.cos(v * Math.PI / 180).toFixed(4);
+  if (f === "tan") disp.value = Math.tan(v * Math.PI / 180).toFixed(4);
+  if (f === "sqrt") disp.value = Math.sqrt(v).toFixed(4);
+  if (f === "sq") disp.value = (v * v).toFixed(4);
+}
+function eq() { try { disp.value = Function('return (' + disp.value + ')')(); } catch(e) { disp.value = "Error"; } }
+function addC() {
+  if (!cn.value.trim() || !ct.value.trim()) return alert("Enter name and comment!");
+  var d = document.createElement("div"); d.className = "c-item";
+  d.innerHTML = "<b>" + cn.value.replace(/</g,"&lt;") + ":</b> " + ct.value.replace(/</g,"&lt;");
+  clist.insertBefore(d, clist.firstChild);
+  var s = JSON.parse(localStorage.getItem("cmts") || "[]"); s.unshift(d.innerHTML);
+  localStorage.setItem("cmts", JSON.stringify(s)); cn.value = ct.value = "";
+}
+window.onload = function() {
+  var s = JSON.parse(localStorage.getItem("cmts") || "[]");
+  s.reverse().forEach(function(h) { var d = document.createElement("div"); d.className = "c-item"; d.innerHTML = h; clist.insertBefore(d, clist.firstChild); });
+};
 </script>
-
 </body>
 </html>
