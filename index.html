@@ -1,238 +1,236 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pro All-in-One & Scientific Calculator Hub</title>
-<style>
-  body { font-family: Arial, sans-serif; background: #0f172a; color: #fff; margin: 0; padding: 15px; }
-  .wrap { max-width: 500px; margin: auto; background: #1e293b; padding: 20px; border-radius: 12px; border: 1px solid #334155; box-shadow: 0 4px 15px rgba(0,0,0,0.4); }
-  h2, h3 { color: #38bdf8; text-align: center; margin-top: 0; }
-  h3 { font-size: 18px; border-top: 1px solid #334155; padding-top: 15px; margin-top: 20px; text-align: left; }
-  .ad { display: flex; justify-content: center; align-items: center; margin: 12px 0; min-height: 250px; overflow: hidden; }
-  select, input, textarea, .btn { width: 100%; padding: 12px; margin: 6px 0; border-radius: 8px; border: 1px solid #475569; font-size: 15px; box-sizing: border-box; background: #0f172a; color: #fff; font-family: Arial, sans-serif; }
-  .btn { background: #22c55e; color: #052e16; font-weight: bold; border: none; cursor: pointer; font-size: 16px; }
-  .btn:hover { background: #16a34a; }
-  .res { background: #0f172a; padding: 15px; border-radius: 8px; margin-top: 10px; text-align: center; font-size: 17px; color: #38bdf8; border: 1px solid #334155; line-height: 1.5; }
-  .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; margin-top: 8px; }
-  .sb { padding: 12px 5px; font-size: 15px; font-weight: bold; border: none; border-radius: 6px; background: #334155; color: #fff; cursor: pointer; }
-  .sb:hover { background: #475569; }
-  .op { background: #0284c7; }
-  .eq { background: #22c55e; color: #052e16; grid-column: span 2; }
-  .clr { background: #ef4444; }
-  #disp { text-align: right; font-size: 20px; font-weight: bold; letter-spacing: 1px; }
-  .citem { background: #0f172a; padding: 10px; border-radius: 8px; margin-top: 8px; border-left: 3px solid #38bdf8; font-size: 14px; color: #e2e8f0; }
-  label { font-size: 13px; color: #94a3b8; display: block; margin-top: 6px; }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OmniCalc Pro | All-in-One Calculator Platform</title>
+    <meta name="description" content="Free online calculators for Mathematics, Physics, Chemistry, Finance, Health, Engineering, Construction, AI, and Unit Conversions.">
+    <style>
+        :root {
+            --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
+            --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
+            --primary: #2563eb; --accent: #06b6d4;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.06);
+        }
+        [data-theme="dark"] {
+            --bg: #090d16; --surface: #111827; --surface-2: #1e293b;
+            --text: #f8fafc; --text-muted: #94a3b8; --border: #1e293b;
+            --primary: #3b82f6; --accent: #22d3ee;
+            --shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+        body { background: var(--bg); color: var(--text); transition: 0.3s; line-height: 1.5; }
+        header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
+        .nav-wrap { max-width: 1360px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
+        .brand { font-size: 1.45rem; font-weight: 900; color: var(--primary); text-decoration: none; }
+        .icon-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
+        .hero { padding: 45px 20px 35px; text-align: center; background: linear-gradient(180deg, rgba(37,99,235,0.1), transparent); }
+        .hero h1 { font-size: 2.3rem; font-weight: 900; margin-bottom: 10px; }
+        .hero p { color: var(--text-muted); max-width: 650px; margin: 0 auto 22px; }
+        .search-bar { max-width: 600px; margin: 0 auto; }
+        .search-bar input { width: 100%; padding: 14px 20px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; outline: none; }
+        .main-layout { max-width: 1360px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 240px 1fr 290px; gap: 22px; }
+        @media (max-width: 1050px) { .main-layout { grid-template-columns: 1fr; } }
+        .cat-list, .panel-box, .workspace-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+        .cat-item { display: flex; justify-content: space-between; width: 100%; padding: 10px 12px; border: none; background: transparent; color: var(--text); border-radius: 10px; cursor: pointer; font-weight: 600; margin-bottom: 4px; text-align: left; }
+        .cat-item.active, .cat-item:hover { background: var(--primary); color: #fff; }
+        .ws-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
+        .ws-badge { background: var(--surface-2); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
+        .ws-body { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 20px; }
+        @media (max-width: 640px) { .ws-body { grid-template-columns: 1fr; } }
+        .input-group { margin-bottom: 12px; }
+        .input-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
+        .input-group input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 1rem; }
+        .calc-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 6px; }
+        .result-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+        .res-val { font-size: 2rem; font-weight: 900; color: var(--primary); margin: 8px 0; word-break: break-word; }
+        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 15px; }
+        .tool-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; cursor: pointer; position: relative; }
+        .tool-tile:hover { border-color: var(--primary); }
+        .fav-star { position: absolute; top: 12px; right: 12px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); }
+        .fav-star.active { color: #f59e0b; }
+        .list-item { padding: 8px 10px; background: var(--surface-2); border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; cursor: pointer; }
+    </style>
 </head>
 <body>
-<div class="wrap">
-  <h2>Pro All-in-One Calculator</h2>
-  
-  <div class="ad" id="adbox">
-    <script>
-      var k = 'b4eb81e329829747f361ac76cce8ae47';
-      atOptions = { 'key': k, 'format': 'iframe', 'height': 250, 'width': 300, 'params': {} };
-      var s = document.createElement('script');
-      s.setAttribute('data-cfasync', 'false');
-      s.src = '//bicea.org/22/' + k;
-      document.getElementById('adbox').appendChild(s);
-    </script>
-  </div>
 
-  <select id="tool" onchange="sw()">
-    <option value="sci">1. Scientific Calculator (سائنسی کیلکولیٹر)</option>
-    <option value="zakat">2. Zakat Calculator (زکوٰۃ کیلکولیٹر)</option>
-    <option value="age">3. Age Calculator (عمر کیلکولیٹر)</option>
-    <option value="fuel">4. Fuel Cost Calculator (پیٹرول خرچ)</option>
-    <option value="profit">5. Business Profit (منافع)</option>
-    <option value="disc">6. Discount Calculator (ڈسکاؤنٹ)</option>
-    <option value="emi">7. Loan / EMI Calculator (قسط)</option>
-  </select>
-
-  <div id="scip">
-    <input type="text" id="disp" readonly placeholder="0">
-    <div class="grid">
-      <button class="sb clr" onclick="disp.value=''">C</button>
-      <button class="sb clr" onclick="disp.value=disp.value.slice(0,-1)">⌫</button>
-      <button class="sb op" onclick="fn('sin')">sin</button>
-      <button class="sb op" onclick="fn('cos')">cos</button>
-      <button class="sb op" onclick="fn('tan')">tan</button>
-      <button class="sb op" onclick="fn('sqrt')">√</button>
-      <button class="sb op" onclick="fn('sq')">x²</button>
-      <button class="sb op" onclick="disp.value+='/'">÷</button>
-      <button class="sb" onclick="disp.value+='7'">7</button>
-      <button class="sb" onclick="disp.value+='8'">8</button>
-      <button class="sb" onclick="disp.value+='9'">9</button>
-      <button class="sb op" onclick="disp.value+='*'">×</button>
-      <button class="sb" onclick="disp.value+='4'">4</button>
-      <button class="sb" onclick="disp.value+='5'">5</button>
-      <button class="sb" onclick="disp.value+='6'">6</button>
-      <button class="sb op" onclick="disp.value+='-'">−</button>
-      <button class="sb" onclick="disp.value+='1'">1</button>
-      <button class="sb" onclick="disp.value+='2'">2</button>
-      <button class="sb" onclick="disp.value+='3'">3</button>
-      <button class="sb op" onclick="disp.value+='+'">+</button>
-      <button class="sb" onclick="disp.value+='0'">0</button>
-      <button class="sb" onclick="disp.value+='.'">.</button>
-      <button class="sb eq" onclick="eq()">=</button>
+<header>
+    <div class="nav-wrap">
+        <a href="#" class="brand">⚡ OmniCalc Pro</a>
+        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
     </div>
-  </div>
+</header>
 
-  <div id="stdp" style="display:none;">
-    <label id="l1">Value 1</label>
-    <input type="number" id="n1" placeholder="Enter value">
-    <input type="date" id="dob" style="display:none;">
-    
-    <div id="b2">
-      <label id="l2">Value 2</label>
-      <input type="number" id="n2" placeholder="Enter value">
+<section class="hero">
+    <h1>Universal Calculation &amp; Engineering Engine</h1>
+    <p>Instant, accurate tools across Mathematics, Physics, Chemistry, Finance, Business, Health, AI, Construction, and Conversions.</p>
+    <div class="search-bar">
+        <input type="text" id="searchInput" placeholder="Search calculators (Zakat, BMI, Ohm's Law, Molarity, EMI, Concrete, AI Tokens)..." onkeyup="renderDirectory()">
     </div>
-    
-    <div id="b3" style="display:none;">
-      <label id="l3">Value 3</label>
-      <input type="number" id="n3" placeholder="Enter value">
-    </div>
-    
-    <button class="btn" onclick="calc()">Calculate Now</button>
-    <div class="res" id="out">Result will appear here</div>
-  </div>
+</section>
 
-  <h3>Feedback & Comments (اپنی رائے دیں)</h3>
-  <input type="text" id="cn" placeholder="Your Name (آپ کا نام)">
-  <textarea id="ct" rows="2" placeholder="Write suggestion or feedback... (ویب سائٹ کے بارے میں اپنی رائے یا کمی لکھیں)"></textarea>
-  <button class="btn" onclick="addC()">Post Comment (کمنٹ بھیجیں)</button>
-  <div id="clist">
-    <div class="citem"><b>Admin:</b> Welcome! Tell us what new calculator or feature we should add next.</div>
-  </div>
+<div class="main-layout">
+    <aside class="cat-list" id="catSidebar"></aside>
+
+    <main>
+        <div class="workspace-card" id="workspace">
+            <div class="ws-header">
+                <div>
+                    <span class="ws-badge" id="wsCatBadge">Mathematics</span>
+                    <h2 id="wsTitle" style="margin-top:6px;">Quadratic Equation Solver</h2>
+                </div>
+                <button class="icon-btn" id="wsFavBtn" onclick="toggleCurrentFav()">☆ Favorite</button>
+            </div>
+            <div class="ws-body">
+                <div id="wsInputs"></div>
+                <div class="result-box">
+                    <span style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Computed Result</span>
+                    <div class="res-val" id="wsResult">0.00</div>
+                    <div style="font-size:0.9rem;color:var(--text-muted);" id="wsDetails">Enter parameters and click Calculate.</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;">
+            <h3 id="dirHeading">All Calculators</h3>
+            <span style="font-size:0.85rem;color:var(--text-muted);" id="toolCount"></span>
+        </div>
+        <div class="tools-grid" id="toolsGrid"></div>
+    </main>
+
+    <aside>
+        <div class="panel-box" style="margin-bottom:20px;">
+            <h3 style="font-size:1rem;margin-bottom:12px;">⭐ Favorites</h3>
+            <div id="favList"></div>
+        </div>
+        <div class="panel-box">
+            <h3 style="font-size:1rem;margin-bottom:12px;display:flex;justify-content:space-between;">
+                <span>🕒 History</span>
+                <button onclick="clearHistory()" style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:0.8rem;">Clear</button>
+            </h3>
+            <div id="historyList"></div>
+        </div>
+    </aside>
 </div>
-
 <script>
-function sw() {
-  var t = document.getElementById("tool").value;
-  var scip = document.getElementById("scip");
-  var stdp = document.getElementById("stdp");
-  var n1 = document.getElementById("n1");
-  var dob = document.getElementById("dob");
-  var b2 = document.getElementById("b2");
-  var b3 = document.getElementById("b3");
-  var l1 = document.getElementById("l1");
-  var l2 = document.getElementById("l2");
-  var l3 = document.getElementById("l3");
+const CALCULATORS = [
+    { id: 'quad', cat: 'Mathematics', name: 'Quadratic Equation Solver', desc: 'Solve ax² + bx + c = 0 roots', inputs: [{id:'a',label:'Coefficient a',val:1},{id:'b',label:'Coefficient b',val:-5},{id:'c',label:'Coefficient c',val:6}], calc: v => { let d = v.b*v.b - 4*v.a*v.c; if(d<0) return {res:'Complex Roots', sub:`Discriminant = ${d}`}; let r1=(-v.b+Math.sqrt(d))/(2*v.a), r2=(-v.b-Math.sqrt(d))/(2*v.a); return {res:`x₁ = ${r1.toFixed(3)}, x₂ = ${r2.toFixed(3)}`, sub:`Discriminant (Δ) = ${d}`}; } },
+    { id: 'perc', cat: 'Mathematics', name: 'Percentage Calculator', desc: 'Find X% of Y instantly', inputs: [{id:'p',label:'Percentage (%)',val:15},{id:'n',label:'Total Value',val:200}], calc: v => ({res: ((v.p/100)*v.n).toFixed(2), sub: `${v.p}% of ${v.n} is ${((v.p/100)*v.n).toFixed(2)}`}) },
+    { id: 'stats', cat: 'Statistics', name: 'Mean, Variance & Std Dev', desc: 'Enter comma-separated numbers', inputs: [{id:'nums',label:'Numbers (comma separated)',type:'text',val:'10, 20, 30, 40, 50'}], calc: v => { let arr = String(v.nums).split(',').map(Number).filter(n=>!isNaN(n)); if(!arr.length) return {res:'Invalid',sub:''}; let mean = arr.reduce((a,b)=>a+b,0)/arr.length; let variance = arr.reduce((a,b)=>a+Math.pow(b-mean,2),0)/arr.length; return {res:`Mean: ${mean.toFixed(2)}`, sub:`Std Dev: ${Math.sqrt(variance).toFixed(3)} | Variance: ${variance.toFixed(3)}`}; } },
+    { id: 'force', cat: 'Physics', name: "Newton's Second Law (F = ma)", desc: 'Calculate Force from mass & acceleration', inputs: [{id:'m',label:'Mass (kg)',val:50},{id:'a',label:'Acceleration (m/s²)',val:9.8}], calc: v => ({res: `${(v.m*v.a).toFixed(2)} N`, sub: `Force = ${v.m} kg × ${v.a} m/s²`}) },
+    { id: 'kinetic', cat: 'Physics', name: 'Kinetic Energy Calculator', desc: 'Calculate KE = ½mv²', inputs: [{id:'m',label:'Mass (kg)',val:10},{id:'v',label:'Velocity (m/s)',val:15}], calc: v => ({res: `${(0.5*v.m*v.v*v.v).toFixed(2)} J`, sub: `Energy in Joules`}) },
+    { id: 'ohms', cat: 'Engineering', name: "Ohm's Law (Voltage V = IR)", desc: 'Calculate Voltage from Current & Resistance', inputs: [{id:'i',label:'Current (Amperes)',val:2.5},{id:'r',label:'Resistance (Ohms Ω)',val:12}], calc: v => ({res: `${(v.i*v.r).toFixed(2)} V`, sub: `Power: ${(v.i*v.i*v.r).toFixed(2)} Watts`}) },
+    { id: 'molarity', cat: 'Chemistry', name: 'Molarity Calculator', desc: 'Calculate solution concentration (M = mol/L)', inputs: [{id:'mol',label:'Moles of Solute (mol)',val:0.5},{id:'vol',label:'Volume of Solution (Liters)',val:2}], calc: v => ({res: `${(v.mol/v.vol).toFixed(4)} M`, sub: `Concentration in mol/L`}) },
+    { id: 'idealgas', cat: 'Chemistry', name: 'Ideal Gas Law (Pressure)', desc: 'P = nRT / V (R = 0.0821)', inputs: [{id:'n',label:'Moles (n)',val:1},{id:'t',label:'Temperature (Kelvin)',val:298},{id:'vol',label:'Volume (Liters)',val:24.4}], calc: v => ({res: `${((v.n*0.0821*v.t)/v.vol).toFixed(3)} atm`, sub: `Standard Ideal Gas Pressure`}) },
+    { id: 'zakat', cat: 'Finance', name: 'Zakat Calculator (2.5%)', desc: 'Annual Islamic wealth Zakat calculator', inputs: [{id:'cash',label:'Cash & Bank Balance',val:500000},{id:'gold',label:'Gold & Silver Value',val:200000},{id:'debt',label:'Liabilities / Debts',val:50000}], calc: v => { let net = Math.max(0, v.cash+v.gold-v.debt); return {res: (net*0.025).toFixed(2), sub: `Net Zakatable Assets: ${net.toLocaleString()}`}; } },
+    { id: 'emi', cat: 'Finance', name: 'Loan / Mortgage EMI', desc: 'Monthly loan installment & total interest', inputs: [{id:'p',label:'Loan Principal',val:100000},{id:'r',label:'Annual Interest (%)',val:8.5},{id:'n',label:'Tenure (Months)',val:24}], calc: v => { let r=(v.r/12)/100; let emi = r===0 ? v.p/v.n : (v.p*r*Math.pow(1+r,v.n))/(Math.pow(1+r,v.n)-1); return {res: `${emi.toFixed(2)} / mo`, sub: `Total Payment: ${(emi*v.n).toFixed(2)} | Interest: ${(emi*v.n-v.p).toFixed(2)}`}; } },
+    { id: 'roi', cat: 'Business', name: 'Business ROI & Profit Margin', desc: 'Return on Investment percentage', inputs: [{id:'cost',label:'Investment / Cost',val:5000},{id:'rev',label:'Total Revenue',val:7500}], calc: v => { let p=v.rev-v.cost; return {res: `ROI: ${((p/v.cost)*100).toFixed(2)}%`, sub: `Net Profit: ${p.toFixed(2)} | Margin: ${((p/v.rev)*100).toFixed(2)}%`}; } },
+    { id: 'bmi', cat: 'Health', name: 'BMI (Body Mass Index)', desc: 'Check healthy weight status', inputs: [{id:'w',label:'Weight (kg)',val:70},{id:'h',label:'Height (cm)',val:175}], calc: v => { let bmi = v.w / Math.pow(v.h/100, 2); let st = bmi<18.5?'Underweight':bmi<25?'Normal Weight':bmi<30?'Overweight':'Obese'; return {res: bmi.toFixed(1), sub: `Category: ${st}`}; } },
+    { id: 'bmr', cat: 'Health', name: 'Daily Calorie (BMR) Needs', desc: 'Basal Metabolic Rate (Mifflin-St Jeor)', inputs: [{id:'w',label:'Weight (kg)',val:70},{id:'h',label:'Height (cm)',val:175},{id:'a',label:'Age (Years)',val:25}], calc: v => { let bmr = 10*v.w + 6.25*v.h - 5*v.a + 5; return {res: `${Math.round(bmr)} kcal/day`, sub: `Maintenance (Light Active): ~${Math.round(bmr*1.375)} kcal`}; } },
+    { id: 'concrete', cat: 'Construction', name: 'Concrete Volume Calculator', desc: 'Cubic meters & bags for slabs', inputs: [{id:'l',label:'Length (meters)',val:5},{id:'w',label:'Width (meters)',val:4},{id:'d',label:'Thickness (meters)',val:0.15}], calc: v => { let vol = v.l*v.w*v.d; return {res: `${vol.toFixed(2)} m³`, sub: `Approx. Cement Bags (50kg): ${Math.ceil(vol*6.5)} bags`}; } },
+    { id: 'aitoken', cat: 'AI & Tech', name: 'AI LLM Token & Cost Estimator', desc: 'Estimate tokens from word count', inputs: [{id:'words',label:'Word Count',val:1000},{id:'rate',label:'Cost per 1M Tokens ($)',val:2.5}], calc: v => { let tok = Math.round(v.words * 1.33); return {res: `${tok.toLocaleString()} Tokens`, sub: `Estimated API Cost: $${((tok/1000000)*v.rate).toFixed(5)}`}; } },
+    { id: 'bandwidth', cat: 'AI & Tech', name: 'Download Time Calculator', desc: 'Calculate file transfer duration', inputs: [{id:'gb',label:'File Size (GB)',val:10},{id:'mbps',label:'Internet Speed (Mbps)',val:100}], calc: v => { let sec = (v.gb * 8192) / v.mbps; return {res: `${(sec/60).toFixed(1)} Minutes`, sub: `Total Seconds: ${Math.round(sec)}s`}; } },
+    { id: 'age', cat: 'Date & Time', name: 'Exact Age Calculator', desc: 'Calculate age in years, months & days', inputs: [{id:'dob',label:'Date of Birth',type:'date',val:'2000-01-01'}], calc: v => { let d=new Date(v.dob), t=new Date(); let y=t.getFullYear()-d.getFullYear(), m=t.getMonth()-d.getMonth(), dy=t.getDate()-d.getDate(); if(dy<0){m--;dy+=30;} if(m<0){y--;m+=12;} return {res: `${y} Years`, sub: `${y} Years, ${m} Months, ${dy} Days`}; } },
+    { id: 'temp', cat: 'Conversions', name: 'Temperature Converter (°C / °F / K)', desc: 'Convert Celsius to Fahrenheit & Kelvin', inputs: [{id:'c',label:'Celsius (°C)',val:25}], calc: v => ({res: `${((v.c*9/5)+32).toFixed(2)} °F`, sub: `Kelvin: ${(v.c+273.15).toFixed(2)} K`}) },
+    { id: 'len', cat: 'Conversions', name: 'Length & Distance Converter', desc: 'Meters to Feet, Inches & Miles', inputs: [{id:'m',label:'Meters (m)',val:100}], calc: v => ({res: `${(v.m*3.28084).toFixed(2)} Feet`, sub: `Inches: ${(v.m*39.3701).toFixed(1)} | Km: ${(v.m/1000).toFixed(4)}`}) }
+];
+let activeCat = 'All', currentTool = CALCULATORS[0];
+let favorites = JSON.parse(localStorage.getItem('omni_favs') || '[]');
+let history = JSON.parse(localStorage.getItem('omni_hist') || '[]');
 
-  document.getElementById("out").innerHTML = "Result will appear here";
-  n1.value = ""; document.getElementById("n2").value = ""; document.getElementById("n3").value = "";
-
-  if (t === "sci") {
-    scip.style.display = "block";
-    stdp.style.display = "none";
-    return;
-  }
-
-  scip.style.display = "none";
-  stdp.style.display = "block";
-  n1.style.display = "block";
-  dob.style.display = "none";
-  b2.style.display = "block";
-  b3.style.display = "none";
-
-  if (t === "zakat") {
-    l1.innerText = "Total Cash, Gold & Silver Value (کل مالیت)";
-    b2.style.display = "none";
-  } else if (t === "age") {
-    l1.innerText = "Select Date of Birth (تاریخ پیدائش منتخب کریں)";
-    n1.style.display = "none";
-    dob.style.display = "block";
-    b2.style.display = "none";
-  } else if (t === "fuel") {
-    l1.innerText = "Distance in KM (کل فاصلہ کلومیٹر)";
-    l2.innerText = "Average KM/Liter (گاڑی کی ایوریج)";
-    l3.innerText = "Petrol Price (پیٹرول قیمت)";
-    b3.style.display = "block";
-  } else if (t === "profit") {
-    l1.innerText = "Cost Price (خرید قیمت)";
-    l2.innerText = "Selling Price (فروخت قیمت)";
-  } else if (t === "disc") {
-    l1.innerText = "Original Price (اصل قیمت)";
-    l2.innerText = "Discount % (ڈسکاؤنٹ فیصد)";
-  } else if (t === "emi") {
-    l1.innerText = "Loan Amount (قرض کی رقم)";
-    l2.innerText = "Yearly Interest % (سالانہ شرح)";
-    l3.innerText = "Months (مہینے)";
-    b3.style.display = "block";
-  }
+function init() {
+    renderCategories();
+    selectTool(CALCULATORS[0].id);
+    renderDirectory();
+    renderFavs();
+    renderHistory();
 }
 
-function calc() {
-  var t = document.getElementById("tool").value;
-  var a = parseFloat(document.getElementById("n1").value);
-  var b = parseFloat(document.getElementById("n2").value);
-  var c = parseFloat(document.getElementById("n3").value);
-  var out = document.getElementById("out");
-
-  if (t === "zakat") {
-    out.innerHTML = a > 0 ? "Payable Zakat (2.5%): <b>" + (a * 0.025).toFixed(2) + "</b>" : "Enter valid amount!";
-  } else if (t === "age") {
-    var dv = document.getElementById("dob").value;
-    if (!dv) { out.innerHTML = "Select birth date!"; return; }
-    var d1 = new Date(dv), d2 = new Date();
-    var y = d2.getFullYear() - d1.getFullYear();
-    var m = d2.getMonth() - d1.getMonth();
-    var d = d2.getDate() - d1.getDate();
-    if (d < 0) { m--; d += 30; }
-    if (m < 0) { y--; m += 12; }
-    out.innerHTML = "Exact Age: <b>" + y + " Years, " + m + " Months, " + d + " Days</b>";
-  } else if (t === "fuel") {
-    out.innerHTML = (b > 0 && a > 0) ? "Fuel Needed: <b>" + (a/b).toFixed(2) + " Liters</b><br>Total Cost: <b>" + ((a/b)*c).toFixed(2) + "</b>" : "Enter valid numbers!";
-  } else if (t === "profit") {
-    out.innerHTML = (!isNaN(a) && !isNaN(b)) ? "Profit: <b>" + (b - a) + "</b> (" + (((b-a)/a)*100).toFixed(1) + "%)" : "Enter valid numbers!";
-  } else if (t === "disc") {
-    out.innerHTML = (!isNaN(a) && !isNaN(b)) ? "Final Price: <b>" + (a - (a*b/100)) + "</b> (Saved: " + (a*b/100) + ")" : "Enter valid numbers!";
-  } else if (t === "emi") {
-    if (c <= 0 || isNaN(c)) { out.innerHTML = "Enter valid months!"; return; }
-    var tot = a + (a * (b/100) * (c/12));
-    out.innerHTML = "Monthly Installment: <b>" + (tot/c).toFixed(2) + "</b><br>Total Payable: " + tot.toFixed(2);
-  }
+function renderCategories() {
+    const cats = ['All', ...new Set(CALCULATORS.map(c => c.cat))];
+    document.getElementById('catSidebar').innerHTML = `<div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:700;margin-bottom:10px;padding-left:8px;">Categories</div>` + cats.map(c => 
+        `<button class="cat-item ${c===activeCat?'active':''}" onclick="setCat('${c}')"><span>${c}</span><span>${c==='All'?CALCULATORS.length:CALCULATORS.filter(x=>x.cat===c).length}</span></button>`
+    ).join('');
 }
 
-function fn(f) {
-  var d = document.getElementById("disp");
-  var v = parseFloat(d.value);
-  if (isNaN(v)) return;
-  if (f === "sin") d.value = Math.sin(v * Math.PI / 180).toFixed(4);
-  if (f === "cos") d.value = Math.cos(v * Math.PI / 180).toFixed(4);
-  if (f === "tan") d.value = Math.tan(v * Math.PI / 180).toFixed(4);
-  if (f === "sqrt") d.value = Math.sqrt(v).toFixed(4);
-  if (f === "sq") d.value = (v * v).toFixed(4);
+function setCat(c) { activeCat = c; renderCategories(); renderDirectory(); }
+
+function selectTool(id) {
+    currentTool = CALCULATORS.find(c => c.id === id) || CALCULATORS[0];
+    document.getElementById('wsCatBadge').innerText = currentTool.cat;
+    document.getElementById('wsTitle').innerText = currentTool.name;
+    document.getElementById('wsFavBtn').innerText = favorites.includes(currentTool.id) ? '★ Favorited' : '☆ Favorite';
+    document.getElementById('wsInputs').innerHTML = currentTool.inputs.map(inp => `
+        <div class="input-group">
+            <label>${inp.label}</label>
+            <input type="${inp.type || 'number'}" step="any" id="inp_${inp.id}" value="${inp.val}">
+        </div>
+    `).join('') + `<button class="calc-btn" onclick="runCalc()">Calculate Now</button>`;
+    runCalc(false);
 }
-function eq() {
-  var d = document.getElementById("disp");
-  try { d.value = Function('return (' + d.value + ')')(); } catch(e) { d.value = "Error"; }
+
+function runCalc(saveHist = true) {
+    const vals = {};
+    currentTool.inputs.forEach(inp => {
+        const el = document.getElementById('inp_' + inp.id);
+        vals[inp.id] = inp.type === 'text' || inp.type === 'date' ? el.value : parseFloat(el.value) || 0;
+    });
+    const out = currentTool.calc(vals);
+    document.getElementById('wsResult').innerText = out.res;
+    document.getElementById('wsDetails').innerText = out.sub;
+    if (saveHist) {
+        history.unshift({ name: currentTool.name, res: out.res, id: currentTool.id });
+        history = history.slice(0, 10);
+        localStorage.setItem('omni_hist', JSON.stringify(history));
+        renderHistory();
+    }
 }
-function addC() {
-  var cn = document.getElementById("cn");
-  var ct = document.getElementById("ct");
-  var clist = document.getElementById("clist");
-  if (!cn.value.trim() || !ct.value.trim()) { alert("Enter name and comment!"); return; }
-  var d = document.createElement("div");
-  d.className = "citem";
-  d.innerHTML = "<b>" + cn.value.replace(/</g,"&lt;") + ":</b> " + ct.value.replace(/</g,"&lt;");
-  clist.insertBefore(d, clist.firstChild);
-  var s = JSON.parse(localStorage.getItem("cmts") || "[]");
-  s.unshift(d.innerHTML);
-  localStorage.setItem("cmts", JSON.stringify(s));
-  cn.value = ""; ct.value = "";
+
+function renderDirectory() {
+    const q = document.getElementById('searchInput').value.toLowerCase();
+    const filtered = CALCULATORS.filter(c => (activeCat === 'All' || c.cat === activeCat) && (c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)));
+    document.getElementById('dirHeading').innerText = activeCat === 'All' ? 'All Calculators' : activeCat + ' Calculators';
+    document.getElementById('toolCount').innerText = `${filtered.length} tools shown`;
+    document.getElementById('toolsGrid').innerHTML = filtered.map(c => `
+        <div class="tool-tile" onclick="selectTool('${c.id}'); document.getElementById('workspace').scrollIntoView({behavior:'smooth'})">
+            <button class="fav-star ${favorites.includes(c.id)?'active':''}" onclick="event.stopPropagation(); toggleFav('${c.id}')">★</button>
+            <h4 style="font-size:1rem;font-weight:700;margin-bottom:4px;padding-right:24px;">${c.name}</h4>
+            <p style="font-size:0.82rem;color:var(--text-muted);">${c.desc}</p>
+        </div>
+    `).join('');
 }
-window.onload = function() {
-  var clist = document.getElementById("clist");
-  var s = JSON.parse(localStorage.getItem("cmts") || "[]");
-  s.reverse().forEach(function(h) {
-    var d = document.createElement("div");
-    d.className = "citem";
-    d.innerHTML = h;
-    clist.insertBefore(d, clist.firstChild);
-  });
-};
+
+function toggleFav(id) {
+    favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
+    localStorage.setItem('omni_favs', JSON.stringify(favorites));
+    document.getElementById('wsFavBtn').innerText = favorites.includes(currentTool.id) ? '★ Favorited' : '☆ Favorite';
+    renderDirectory(); renderFavs();
+}
+function toggleCurrentFav() { toggleFav(currentTool.id); }
+
+function renderFavs() {
+    const el = document.getElementById('favList');
+    if (!favorites.length) { el.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">Click ☆ on any calculator to save it here.</p>`; return; }
+    el.innerHTML = favorites.map(id => {
+        const t = CALCULATORS.find(c => c.id === id);
+        return t ? `<div class="list-item" onclick="selectTool('${t.id}')"><strong>${t.name}</strong><br><span style="color:var(--text-muted);font-size:0.78rem;">${t.cat}</span></div>` : '';
+    }).join('');
+}
+
+function renderHistory() {
+    const el = document.getElementById('historyList');
+    if (!history.length) { el.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">No calculations yet.</p>`; return; }
+    el.innerHTML = history.map(h => `<div class="list-item" onclick="selectTool('${h.id}')"><strong>${h.name}</strong><br><span style="color:var(--primary);font-weight:700;">${h.res}</span></div>`).join('');
+}
+function clearHistory() { history = []; localStorage.removeItem('omni_hist'); renderHistory(); }
+
+function toggleTheme() {
+    const isDark = document.body.getAttribute('data-theme') === 'dark';
+    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('themeBtn').innerText = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
+}
+
+init();
 </script>
 </body>
 </html>
