@@ -1,324 +1,44 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OmniCalc Pro | Ultimate Calculator &amp; Scientific Hub</title>
-    <style>
-        :root {
-            --bg: #f8fafc; --surface: #ffffff; --surface-2: #f1f5f9;
-            --text: #0f172a; --text-muted: #64748b; --border: #e2e8f0;
-            --primary: #2563eb; --accent: #06b6d4; --whatsapp: #25D366;
-            --shadow: 0 10px 25px -5px rgba(0,0,0,0.06);
-        }
-        [data-theme="dark"] {
-            --bg: #090d16; --surface: #111827; --surface-2: #1e293b;
-            --text: #f8fafc; --text-muted: #94a3b8; --border: #1e293b;
-            --primary: #3b82f6; --accent: #22d3ee;
-            --shadow: 0 10px 25px -5px rgba(0,0,0,0.4);
-        }
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
-        body { background: var(--bg); color: var(--text); transition: 0.3s; line-height: 1.5; }
-        header { background: var(--surface); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 100; }
-        .nav-wrap { max-width: 1360px; margin: 0 auto; padding: 14px 20px; display: flex; justify-content: space-between; align-items: center; }
-        .brand { font-size: 1.45rem; font-weight: 900; color: var(--primary); text-decoration: none; }
-        .icon-btn { background: var(--surface-2); border: 1px solid var(--border); color: var(--text); padding: 8px 14px; border-radius: 10px; cursor: pointer; font-weight: 600; font-size: 0.9rem; }
-        .hero { padding: 40px 20px 30px; text-align: center; background: linear-gradient(180deg, rgba(37,99,235,0.1), transparent); }
-        .hero h1 { font-size: 2.2rem; font-weight: 900; margin-bottom: 8px; }
-        .hero p { color: var(--text-muted); max-width: 650px; margin: 0 auto 20px; }
-        .search-bar { max-width: 600px; margin: 0 auto; }
-        .search-bar input { width: 100%; padding: 14px 20px; border-radius: 14px; border: 2px solid var(--border); background: var(--surface); color: var(--text); font-size: 1rem; outline: none; }
-        .main-layout { max-width: 1360px; margin: 0 auto; padding: 20px; display: grid; grid-template-columns: 230px 1fr 280px; gap: 20px; }
-        @media (max-width: 1050px) { .main-layout { grid-template-columns: 1fr; } }
-        .cat-list, .panel-box, .workspace-card { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
-        .cat-item { display: flex; justify-content: space-between; width: 100%; padding: 10px 12px; border: none; background: transparent; color: var(--text); border-radius: 10px; cursor: pointer; font-weight: 600; margin-bottom: 4px; text-align: left; }
-        .cat-item.active, .cat-item:hover { background: var(--primary); color: #fff; }
-        .ws-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; border-bottom: 1px solid var(--border); padding-bottom: 12px; }
-        .ws-badge { background: var(--surface-2); color: var(--primary); padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 700; }
-        .ws-body { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
-        @media (max-width: 640px) { .ws-body { grid-template-columns: 1fr; } }
-        .input-group { margin-bottom: 12px; }
-        .input-group label { display: block; font-size: 0.88rem; font-weight: 600; margin-bottom: 5px; color: var(--text-muted); }
-        .input-group input { width: 100%; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); font-size: 1rem; }
-        .calc-btn { width: 100%; padding: 12px; border: none; border-radius: 10px; background: var(--primary); color: #fff; font-weight: 800; font-size: 1rem; cursor: pointer; margin-top: 6px; }
-        .result-box { background: var(--surface-2); border: 1px solid var(--border); border-radius: 14px; padding: 20px; display: flex; flex-direction: column; justify-content: space-between; }
-        .res-val { font-size: 2rem; font-weight: 900; color: var(--primary); margin: 8px 0; word-break: break-word; }
-        .share-actions { display: flex; gap: 10px; margin-top: 15px; }
-        .btn-copy { flex: 1; padding: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
-        .btn-wa { flex: 1; padding: 10px; border: none; background: var(--whatsapp); color: #fff; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem; }
-        .sci-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
-        .sci-btn { padding: 12px 6px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); border-radius: 8px; font-weight: 700; font-size: 1rem; cursor: pointer; }
-        .sci-btn:hover { background: var(--primary); color: #fff; }
-        .tools-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; margin-top: 15px; }
-        .tool-tile { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 15px; cursor: pointer; position: relative; }
-        .tool-tile:hover { border-color: var(--primary); }
-        .fav-star { position: absolute; top: 12px; right: 12px; background: none; border: none; font-size: 1.1rem; cursor: pointer; color: var(--text-muted); }
-        .fav-star.active { color: #f59e0b; }
-        .list-item { padding: 8px 10px; background: var(--surface-2); border-radius: 8px; margin-bottom: 8px; font-size: 0.85rem; cursor: pointer; }
-    </style>
-</head>
-<body>
+export type Language = 'en' | 'ur';
+export type ThemeMode = 'dark' | 'light';
 
-<header>
-    <div class="nav-wrap">
-        <a href="#" class="brand">⚡ OmniCalc Pro</a>
-        <button class="icon-btn" onclick="toggleTheme()" id="themeBtn">🌙 Dark Mode</button>
-    </div>
-</header>
+export type CategoryName =
+  | 'Mathematics'
+  | 'Finance'
+  | 'Science'
+  | 'Engineering'
+  | 'Construction'
+  | 'Health'
+  | 'Everyday'
+  | 'Converters';
 
-<section class="hero">
-    <h1>Universal Calculation &amp; Engineering Engine</h1>
-    <p>Instant, accurate tools across Mathematics, Physics, Chemistry, Finance, Business, Health, AI, Construction, and Conversions.</p>
-    <div class="search-bar">
-        <input type="text" id="searchInput" placeholder="Search calculators (Scientific, Fuel, Electricity, Discount, Zakat, BMI, EMI)..." onkeyup="renderDirectory()">
-    </div>
-</section>
-
-<div class="main-layout">
-    <aside class="cat-list" id="catSidebar"></aside>
-
-    <main>
-        <div class="workspace-card" id="workspace">
-            <div class="ws-header">
-                <div>
-                    <span class="ws-badge" id="wsCatBadge">Mathematics</span>
-                    <h2 id="wsTitle" style="margin-top:6px;">Scientific Keypad Calculator</h2>
-                </div>
-                <button class="icon-btn" id="wsFavBtn" onclick="toggleCurrentFav()">☆ Favorite</button>
-            </div>
-            <div class="ws-body">
-                <div id="wsInputs"></div>
-                <div class="result-box">
-                    <div>
-                        <span style="font-size:0.8rem;text-transform:uppercase;color:var(--text-muted);font-weight:700;">Computed Result</span>
-                        <div class="res-val" id="wsResult">0</div>
-                        <div style="font-size:0.9rem;color:var(--text-muted);" id="wsDetails">Use the keypad or enter values to calculate.</div>
-                    </div>
-                    <div class="share-actions">
-                        <button class="btn-copy" onclick="copyResult()" id="copyBtn">📋 Copy Result</button>
-                        <button class="btn-wa" onclick="shareWhatsApp()">💬 WhatsApp</button>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-top:25px;">
-            <h3 id="dirHeading">All Calculators</h3>
-            <span style="font-size:0.85rem;color:var(--text-muted);" id="toolCount"></span>
-        </div>
-        <div class="tools-grid" id="toolsGrid"></div>
-    </main>
-
-    <aside>
-        <div class="panel-box" style="margin-bottom:20px;">
-            <h3 style="font-size:1rem;margin-bottom:12px;">⭐ Favorites</h3>
-            <div id="favList"></div>
-        </div>
-        <div class="panel-box">
-            <h3 style="font-size:1rem;margin-bottom:12px;display:flex;justify-content:space-between;">
-                <span>🕒 History</span>
-                <button onclick="clearHistory()" style="background:none;border:none;color:var(--primary);cursor:pointer;font-size:0.8rem;">Clear</button>
-            </h3>
-            <div id="historyList"></div>
-        </div>
-    </aside>
-</div>
-<script>
-const CALCULATORS = [
-    { id: 'sci', cat: 'Mathematics', name: 'Scientific Keypad Calculator', desc: 'Full keypad with sin, cos, tan, log, roots & powers', isSci: true },
-    { id: 'fuel', cat: 'Everyday', name: 'Fuel Cost Calculator', desc: 'Calculate petrol/diesel cost & liters for any trip', inputs: [{id:'d',label:'Trip Distance (km)',val:150},{id:'m',label:'Vehicle Mileage (km/liter)',val:15},{id:'p',label:'Fuel Price (per liter)',val:260}], calc: v => ({res: `${((v.d/v.m)*v.p).toFixed(2)}`, sub: `Fuel Required: ${(v.d/v.m).toFixed(2)} Liters for ${v.d} km`}) },
-    { id: 'elec', cat: 'Everyday', name: 'Electricity Bill Estimator', desc: 'Calculate monthly electric bill from units consumed', inputs: [{id:'u',label:'Units Consumed (kWh)',val:250},{id:'r',label:'Rate per Unit',val:35},{id:'tax',label:'Fixed Charges / Tax',val:500}], calc: v => ({res: `${((v.u*v.r)+v.tax).toFixed(2)}`, sub: `Energy Cost: ${(v.u*v.r).toFixed(2)} + Tax: ${v.tax}`}) },
-    { id: 'disc', cat: 'Everyday', name: 'Discount & Sale Calculator', desc: 'Find final price and total savings on discounts', inputs: [{id:'p',label:'Original Price',val:5000},{id:'d',label:'Discount (%)',val:20}], calc: v => { let s=(v.p*v.d)/100; return {res: `${(v.p-s).toFixed(2)}`, sub: `You Save: ${s.toFixed(2)} (${v.d}% OFF)`}; } },
-    { id: 'zakat', cat: 'Finance', name: 'Zakat Calculator (2.5%)', desc: 'Annual Islamic wealth Zakat calculator', inputs: [{id:'cash',label:'Cash & Bank Balance',val:500000},{id:'gold',label:'Gold & Silver Value',val:200000},{id:'debt',label:'Liabilities / Debts',val:50000}], calc: v => { let net = Math.max(0, v.cash+v.gold-v.debt); return {res: (net*0.025).toFixed(2), sub: `Net Zakatable Assets: ${net.toLocaleString()}`}; } },
-    { id: 'emi', cat: 'Finance', name: 'Loan / Mortgage EMI', desc: 'Monthly loan installment & total interest', inputs: [{id:'p',label:'Loan Principal',val:100000},{id:'r',label:'Annual Interest (%)',val:8.5},{id:'n',label:'Tenure (Months)',val:24}], calc: v => { let r=(v.r/12)/100; let emi = r===0 ? v.p/v.n : (v.p*r*Math.pow(1+r,v.n))/(Math.pow(1+r,v.n)-1); return {res: `${emi.toFixed(2)} / mo`, sub: `Total Payment: ${(emi*v.n).toFixed(2)} | Interest: ${(emi*v.n-v.p).toFixed(2)}`}; } },
-    { id: 'roi', cat: 'Business', name: 'Business ROI & Profit Margin', desc: 'Return on Investment & profit percentage', inputs: [{id:'cost',label:'Investment / Cost',val:5000},{id:'rev',label:'Total Revenue',val:7500}], calc: v => { let p=v.rev-v.cost; return {res: `ROI: ${((p/v.cost)*100).toFixed(2)}%`, sub: `Net Profit: ${p.toFixed(2)} | Margin: ${((p/v.rev)*100).toFixed(2)}%`}; } },
-    { id: 'quad', cat: 'Mathematics', name: 'Quadratic Equation Solver', desc: 'Solve ax² + bx + c = 0 roots', inputs: [{id:'a',label:'Coefficient a',val:1},{id:'b',label:'Coefficient b',val:-5},{id:'c',label:'Coefficient c',val:6}], calc: v => { let d = v.b*v.b - 4*v.a*v.c; if(d<0) return {res:'Complex Roots', sub:`Discriminant = ${d}`}; let r1=(-v.b+Math.sqrt(d))/(2*v.a), r2=(-v.b-Math.sqrt(d))/(2*v.a); return {res:`x₁ = ${r1.toFixed(3)}, x₂ = ${r2.toFixed(3)}`, sub:`Discriminant (Δ) = ${d}`}; } },
-    { id: 'stats', cat: 'Statistics', name: 'Mean, Variance & Std Dev', desc: 'Enter comma-separated numbers', inputs: [{id:'nums',label:'Numbers (comma separated)',type:'text',val:'10, 20, 30, 40, 50'}], calc: v => { let arr = String(v.nums).split(',').map(Number).filter(n=>!isNaN(n)); if(!arr.length) return {res:'Invalid',sub:''}; let mean = arr.reduce((a,b)=>a+b,0)/arr.length; let variance = arr.reduce((a,b)=>a+Math.pow(b-mean,2),0)/arr.length; return {res:`Mean: ${mean.toFixed(2)}`, sub:`Std Dev: ${Math.sqrt(variance).toFixed(3)} | Variance: ${variance.toFixed(3)}`}; } },
-    { id: 'force', cat: 'Physics', name: "Newton's Second Law (F = ma)", desc: 'Calculate Force from mass & acceleration', inputs: [{id:'m',label:'Mass (kg)',val:50},{id:'a',label:'Acceleration (m/s²)',val:9.8}], calc: v => ({res: `${(v.m*v.a).toFixed(2)} N`, sub: `Force = ${v.m} kg × ${v.a} m/s²`}) },
-    { id: 'ohms', cat: 'Engineering', name: "Ohm's Law (Voltage V = IR)", desc: 'Calculate Voltage from Current & Resistance', inputs: [{id:'i',label:'Current (Amperes)',val:2.5},{id:'r',label:'Resistance (Ohms Ω)',val:12}], calc: v => ({res: `${(v.i*v.r).toFixed(2)} V`, sub: `Power: ${(v.i*v.i*v.r).toFixed(2)} Watts`}) },
-    { id: 'molarity', cat: 'Chemistry', name: 'Molarity Calculator', desc: 'Calculate solution concentration (M = mol/L)', inputs: [{id:'mol',label:'Moles of Solute (mol)',val:0.5},{id:'vol',label:'Volume of Solution (Liters)',val:2}], calc: v => ({res: `${(v.mol/v.vol).toFixed(4)} M`, sub: `Concentration in mol/L`}) },
-    { id: 'bmi', cat: 'Health', name: 'BMI (Body Mass Index)', desc: 'Check healthy weight status', inputs: [{id:'w',label:'Weight (kg)',val:70},{id:'h',label:'Height (cm)',val:175}], calc: v => { let bmi = v.w / Math.pow(v.h/100, 2); let st = bmi<18.5?'Underweight':bmi<25?'Normal Weight':bmi<30?'Overweight':'Obese'; return {res: bmi.toFixed(1), sub: `Category: ${st}`}; } },
-    { id: 'concrete', cat: 'Construction', name: 'Concrete Volume Calculator', desc: 'Cubic meters & bags for slabs', inputs: [{id:'l',label:'Length (meters)',val:5},{id:'w',label:'Width (meters)',val:4},{id:'d',label:'Thickness (meters)',val:0.15}], calc: v => { let vol = v.l*v.w*v.d; return {res: `${vol.toFixed(2)} m³`, sub: `Approx. Cement Bags (50kg): ${Math.ceil(vol*6.5)} bags`}; } },
-    { id: 'aitoken', cat: 'AI & Tech', name: 'AI LLM Token & Cost Estimator', desc: 'Estimate tokens from word count', inputs: [{id:'words',label:'Word Count',val:1000},{id:'rate',label:'Cost per 1M Tokens ($)',val:2.5}], calc: v => { let tok = Math.round(v.words * 1.33); return {res: `${tok.toLocaleString()} Tokens`, sub: `Estimated API Cost: $${((tok/1000000)*v.rate).toFixed(5)}`}; } },
-    { id: 'age', cat: 'Date & Time', name: 'Exact Age Calculator', desc: 'Calculate age in years, months & days', inputs: [{id:'dob',label:'Date of Birth',type:'date',val:'2000-01-01'}], calc: v => { let d=new Date(v.dob), t=new Date(); let y=t.getFullYear()-d.getFullYear(), m=t.getMonth()-d.getMonth(), dy=t.getDate()-d.getDate(); if(dy<0){m--;dy+=30;} if(m<0){y--;m+=12;} return {res: `${y} Years`, sub: `${y} Years, ${m} Months, ${dy} Days`}; } },
-    { id: 'temp', cat: 'Conversions', name: 'Temperature Converter (°C / °F / K)', desc: 'Convert Celsius to Fahrenheit & Kelvin', inputs: [{id:'c',label:'Celsius (°C)',val:25}], calc: v => ({res: `${((v.c*9/5)+32).toFixed(2)} °F`, sub: `Kelvin: ${(v.c+273.15).toFixed(2)} K`}) }
-];
-let activeCat = 'All', currentTool = CALCULATORS[0], sciExp = '';
-let favorites = JSON.parse(localStorage.getItem('omni_favs') || '[]');
-let history = JSON.parse(localStorage.getItem('omni_hist') || '[]');
-
-function init() {
-    renderCategories();
-    selectTool(CALCULATORS[0].id);
-    renderDirectory();
-    renderFavs();
-    renderHistory();
+export interface CalcInput {
+  key: string;
+  label: string;
+  labelUr?: string;
+  type: 'number' | 'select';
+  defaultValue: number;
+  unit?: string;
+  options?: { label: string; labelUr?: string; value: number }[];
 }
 
-function renderCategories() {
-    const cats = ['All', ...new Set(CALCULATORS.map(c => c.cat))];
-    document.getElementById('catSidebar').innerHTML = `<div style="font-size:0.8rem;text-transform:uppercase;letter-spacing:1px;color:var(--text-muted);font-weight:700;margin-bottom:10px;padding-left:8px;">Categories</div>` + cats.map(c => 
-        `<button class="cat-item ${c===activeCat?'active':''}" onclick="setCat('${c}')"><span>${c}</span><span>${c==='All'?CALCULATORS.length:CALCULATORS.filter(x=>x.cat===c).length}</span></button>`
-    ).join('');
+export interface CalcFormula {
+  key: string;
+  label: string;
+  labelUr?: string;
+  expression: string;
+  unit?: string;
+  isPrimary?: boolean;
 }
 
-function setCat(c) { activeCat = c; renderCategories(); renderDirectory(); }
-
-function selectTool(id) {
-    currentTool = CALCULATORS.find(c => c.id === id) || CALCULATORS[0];
-    document.getElementById('wsCatBadge').innerText = currentTool.cat;
-    document.getElementById('wsTitle').innerText = currentTool.name;
-    document.getElementById('wsFavBtn').innerText = favorites.includes(currentTool.id) ? '★ Favorited' : '☆ Favorite';
-    
-    if (currentTool.isSci) {
-        sciExp = '';
-        document.getElementById('wsInputs').innerHTML = `
-            <div class="input-group"><input type="text" id="sciDisp" readonly placeholder="0" style="text-align:right;font-size:1.3rem;font-weight:800;"></div>
-            <div class="sci-grid">
-                <button class="sci-btn" onclick="sClr()">AC</button>
-                <button class="sci-btn" onclick="sFn('sin')">sin</button>
-                <button class="sci-btn" onclick="sFn('cos')">cos</button>
-                <button class="sci-btn" onclick="sFn('tan')">tan</button>
-                <button class="sci-btn" onclick="sFn('log')">log</button>
-                <button class="sci-btn" onclick="sFn('sqrt')">√</button>
-                <button class="sci-btn" onclick="sFn('sq')">x²</button>
-                <button class="sci-btn" onclick="sAdd('/')">÷</button>
-                <button class="sci-btn" onclick="sAdd('7')">7</button>
-                <button class="sci-btn" onclick="sAdd('8')">8</button>
-                <button class="sci-btn" onclick="sAdd('9')">9</button>
-                <button class="sci-btn" onclick="sAdd('*')">×</button>
-                <button class="sci-btn" onclick="sAdd('4')">4</button>
-                <button class="sci-btn" onclick="sAdd('5')">5</button>
-                <button class="sci-btn" onclick="sAdd('6')">6</button>
-                <button class="sci-btn" onclick="sAdd('-')">−</button>
-                <button class="sci-btn" onclick="sAdd('1')">1</button>
-                <button class="sci-btn" onclick="sAdd('2')">2</button>
-                <button class="sci-btn" onclick="sAdd('3')">3</button>
-                <button class="sci-btn" onclick="sAdd('+')">+</button>
-                <button class="sci-btn" onclick="sAdd('0')">0</button>
-                <button class="sci-btn" onclick="sAdd('.')">.</button>
-                <button class="sci-btn" onclick="sBack()">⌫</button>
-                <button class="sci-btn" style="background:var(--primary);color:#fff;" onclick="sEq()">=</button>
-            </div>`;
-        document.getElementById('wsResult').innerText = '0';
-        document.getElementById('wsDetails').innerText = 'Use scientific keypad to calculate.';
-    } else {
-        document.getElementById('wsInputs').innerHTML = currentTool.inputs.map(inp => `
-            <div class="input-group">
-                <label>${inp.label}</label>
-                <input type="${inp.type || 'number'}" step="any" id="inp_${inp.id}" value="${inp.val}">
-            </div>
-        `).join('') + `<button class="calc-btn" onclick="runCalc()">Calculate Now</button>`;
-        runCalc(false);
-    }
+export interface CalculatorSchema {
+  id: string;
+  title: string;
+  titleUr?: string;
+  category: CategoryName;
+  subcategory: string;
+  description: string;
+  descriptionUr?: string;
+  formulaText: string;
+  inputs: CalcInput[];
+  formulas: CalcFormula[];
 }
-
-function sAdd(v) { sciExp += v; document.getElementById('sciDisp').value = sciExp; }
-function sClr() { sciExp = ''; document.getElementById('sciDisp').value = ''; document.getElementById('wsResult').innerText = '0'; }
-function sBack() { sciExp = sciExp.slice(0,-1); document.getElementById('sciDisp').value = sciExp; }
-function sEq() {
-    try {
-        const r = eval(sciExp);
-        document.getElementById('sciDisp').value = r;
-        document.getElementById('wsResult').innerText = r;
-        document.getElementById('wsDetails').innerText = `Expression: ${sciExp}`;
-        addHist(currentTool.name, r, currentTool.id);
-        sciExp = r.toString();
-    } catch { document.getElementById('wsResult').innerText = 'Error'; }
-}
-function sFn(fn) {
-    const v = parseFloat(document.getElementById('sciDisp').value) || 0;
-    let r = 0;
-    if(fn==='sin') r = Math.sin(v*Math.PI/180).toFixed(4);
-    if(fn==='cos') r = Math.cos(v*Math.PI/180).toFixed(4);
-    if(fn==='tan') r = Math.tan(v*Math.PI/180).toFixed(4);
-    if(fn==='log') r = Math.log10(v).toFixed(4);
-    if(fn==='sqrt') r = Math.sqrt(v).toFixed(4);
-    if(fn==='sq') r = Math.pow(v,2);
-    document.getElementById('sciDisp').value = r;
-    document.getElementById('wsResult').innerText = r;
-    document.getElementById('wsDetails').innerText = `${fn}(${v})`;
-    addHist(currentTool.name, r, currentTool.id);
-    sciExp = r.toString();
-}
-
-function runCalc(saveHist = true) {
-    const vals = {};
-    currentTool.inputs.forEach(inp => {
-        const el = document.getElementById('inp_' + inp.id);
-        vals[inp.id] = inp.type === 'text' || inp.type === 'date' ? el.value : parseFloat(el.value) || 0;
-    });
-    const out = currentTool.calc(vals);
-    document.getElementById('wsResult').innerText = out.res;
-    document.getElementById('wsDetails').innerText = out.sub;
-    if (saveHist) addHist(currentTool.name, out.res, currentTool.id);
-}
-
-function addHist(name, res, id) {
-    history.unshift({ name, res, id });
-    history = history.slice(0, 10);
-    localStorage.setItem('omni_hist', JSON.stringify(history));
-    renderHistory();
-}
-
-function copyResult() {
-    const text = `${currentTool.name}: ${document.getElementById('wsResult').innerText} (${document.getElementById('wsDetails').innerText})`;
-    navigator.clipboard.writeText(text);
-    const btn = document.getElementById('copyBtn');
-    btn.innerText = '✅ Copied!';
-    setTimeout(() => btn.innerText = '📋 Copy Result', 2000);
-}
-
-function shareWhatsApp() {
-    const text = `*${currentTool.name}*\nResult: *${document.getElementById('wsResult').innerText}*\n${document.getElementById('wsDetails').innerText}\n\nCalculated via OmniCalc Pro: ${window.location.href}`;
-    window.open(`https://wa.me{encodeURIComponent(text)}`, '_blank');
-}
-
-function renderDirectory() {
-    const q = document.getElementById('searchInput').value.toLowerCase();
-    const filtered = CALCULATORS.filter(c => (activeCat === 'All' || c.cat === activeCat) && (c.name.toLowerCase().includes(q) || c.desc.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q)));
-    document.getElementById('dirHeading').innerText = activeCat === 'All' ? 'All Calculators' : activeCat + ' Calculators';
-    document.getElementById('toolCount').innerText = `${filtered.length} tools shown`;
-    document.getElementById('toolsGrid').innerHTML = filtered.map(c => `
-        <div class="tool-tile" onclick="selectTool('${c.id}'); document.getElementById('workspace').scrollIntoView({behavior:'smooth'})">
-            <button class="fav-star ${favorites.includes(c.id)?'active':''}" onclick="event.stopPropagation(); toggleFav('${c.id}')">★</button>
-            <h4 style="font-size:1rem;font-weight:700;margin-bottom:4px;padding-right:24px;">${c.name}</h4>
-            <p style="font-size:0.82rem;color:var(--text-muted);">${c.desc}</p>
-        </div>
-    `).join('');
-}
-
-function toggleFav(id) {
-    favorites = favorites.includes(id) ? favorites.filter(x => x !== id) : [...favorites, id];
-    localStorage.setItem('omni_favs', JSON.stringify(favorites));
-    document.getElementById('wsFavBtn').innerText = favorites.includes(currentTool.id) ? '★ Favorited' : '☆ Favorite';
-    renderDirectory(); renderFavs();
-}
-function toggleCurrentFav() { toggleFav(currentTool.id); }
-
-function renderFavs() {
-    const el = document.getElementById('favList');
-    if (!favorites.length) { el.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">Click ☆ on any calculator to save it here.</p>`; return; }
-    el.innerHTML = favorites.map(id => {
-        const t = CALCULATORS.find(c => c.id === id);
-        return t ? `<div class="list-item" onclick="selectTool('${t.id}')"><strong>${t.name}</strong><br><span style="color:var(--text-muted);font-size:0.78rem;">${t.cat}</span></div>` : '';
-    }).join('');
-}
-
-function renderHistory() {
-    const el = document.getElementById('historyList');
-    if (!history.length) { el.innerHTML = `<p style="font-size:0.85rem;color:var(--text-muted);">No calculations yet.</p>`; return; }
-    el.innerHTML = history.map(h => `<div class="list-item" onclick="selectTool('${h.id}')"><strong>${h.name}</strong><br><span style="color:var(--primary);font-weight:700;">${h.res}</span></div>`).join('');
-}
-function clearHistory() { history = []; localStorage.removeItem('omni_hist'); renderHistory(); }
-
-function toggleTheme() {
-    const isDark = document.body.getAttribute('data-theme') === 'dark';
-    document.body.setAttribute('data-theme', isDark ? 'light' : 'dark');
-    document.getElementById('themeBtn').innerText = isDark ? '🌙 Dark Mode' : '☀️ Light Mode';
-}
-
-init();
-</script>
-</body>
-</html>
