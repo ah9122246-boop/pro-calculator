@@ -1,172 +1,63 @@
 <!DOCTYPE html>
 <html lang="ur" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>اسمارٹ ڈیلی ٹولز اور خرچہ ٹریکر</title>
-    <style>
-        * { box-sizing: border-box; font-family: 'Segoe UI', Tahoma, sans-serif; margin: 0; padding: 0; }
-        body { background-color: #f0f2f5; min-height: 100vh; display: flex; flex-direction: column; color: #1c1e21; }
-        header { background: linear-gradient(135deg, #1e272e, #2c3e50); color: white; padding: 20px; text-align: center; }
-        header p { font-size: 14px; color: #d2dae2; margin-top: 5px; }
-        .nav-tabs { display: flex; justify-content: center; flex-wrap: wrap; gap: 10px; background: white; padding: 15px; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
-        .tab-btn { padding: 10px 18px; border: 2px solid #3498db; background: white; color: #3498db; border-radius: 25px; cursor: pointer; font-weight: bold; font-size: 15px; }
-        .tab-btn.active, .tab-btn:hover { background: #3498db; color: white; }
-        .ad-slot { width: 95%; max-width: 1000px; margin: 15px auto; min-height: 90px; background: #e1e8ed; border: 2px dashed #7f8c8d; border-radius: 8px; display: flex; align-items: center; justify-content: center; text-align: center; padding: 10px; font-weight: bold; color: #34495e; }
-        .container { flex: 1; width: 95%; max-width: 1000px; margin: 10px auto; background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.08); }
-        .tool-section { display: none; }
-        .tool-section.active { display: block; }
-        h3 { margin-bottom: 15px; color: #2c3e50; border-bottom: 2px solid #ecf0f1; padding-bottom: 8px; }
-        input, select, .action-btn { width: 100%; padding: 12px; margin-bottom: 12px; border: 1px solid #ccd0d5; border-radius: 8px; font-size: 16px; }
-        .action-btn { background: #27ae60; color: white; border: none; font-weight: bold; cursor: pointer; font-size: 17px; }
-        .balance-card { background: #2c3e50; color: white; padding: 20px; border-radius: 10px; text-align: center; margin-bottom: 15px; }
-        .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; text-align: center; }
-        .summary-box { background: #f8f9fa; padding: 12px; border-radius: 8px; border: 1px solid #e1e8ed; }
-        ul { list-style: none; max-height: 250px; overflow-y: auto; margin-top: 15px; }
-        li { background: #f8f9fa; padding: 12px; border-bottom: 1px solid #ddd; display: flex; justify-content: space-between; align-items: center; border-radius: 6px; margin-bottom: 6px; }
-        .del-btn { background: #e74c3c; color: white; border: none; padding: 5px 10px; border-radius: 4px; cursor: pointer; }
-        .result-box { background: #e8f8f5; border: 1px solid #1abc9c; padding: 15px; border-radius: 8px; margin-top: 15px; text-align: center; font-size: 18px; font-weight: bold; color: #16a085; display: none; }
-        .direct-link-btn { display: block; background: linear-gradient(45deg, #ff4757, #ff6b81); color: white; text-align: center; padding: 14px; border-radius: 8px; text-decoration: none; font-weight: bold; font-size: 16px; margin-top: 15px; }
-    </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>اسمارٹ ٹولز</title>
+<style>
+body{font-family:sans-serif;background:#f0f2f5;margin:0;padding:10px}
+.box{max-width:600px;margin:auto;background:#fff;padding:15px;border-radius:10px}
+.tabs{display:flex;gap:5px;margin-bottom:15px}
+.tabs button{flex:1;padding:10px;background:#3498db;color:#fff;border:none;border-radius:5px;font-weight:bold}
+input,select,.btn{width:100%;padding:12px;margin-bottom:10px;border:1px solid #ccc;border-radius:6px;box-sizing:border-box}
+.btn{background:#27ae60;color:#fff;border:none;font-weight:bold}
+.ad{display:block;background:#e74c3c;color:#fff;text-align:center;padding:12px;border-radius:6px;text-decoration:none;margin:10px 0;font-weight:bold}
+</style>
 </head>
 <body>
-
-<header>
-    <h2>🚀 اسمارٹ ڈیلی ٹولز اور خرچہ ٹریکر</h2>
-    <p>روزمرہ کا حساب کتاب، عمر، قرض اور فیصد معلوم کرنے کا مفت پلیٹ فارم</p>
-</header>
-
-<div class="nav-tabs">
-    <button class="tab-btn active" onclick="openTool('expense-tool', this)">💰 خرچہ ٹریکر</button>
-    <button class="tab-btn" onclick="openTool('age-tool', this)">🎂 عمر کیلکولیٹر</button>
-    <button class="tab-btn" onclick="openTool('percent-tool', this)">📊 فیصد (%) کیلکولیٹر</button>
-    <button class="tab-btn" onclick="openTool('loan-tool', this)">🏦 قرض / EMI کیلکولیٹر</button>
+<div class="box">
+<div class="tabs">
+<button onclick="sw('t1')">💰 خرچہ</button>
+<button onclick="sw('t2')">🎂 عمر</button>
+<button onclick="sw('t3')">📊 فیصد</button>
 </div>
 
-<div class="ad-slot">
-    <!-- یہاں Adsterra کا بینر کوڈ 1 لگائیں -->
-    <span>[ اشتہار نمبر 1 - یہاں Adsterra بینر کوڈ لگائیں ]</span>
-</div>
-<div class="container">
-    <div id="expense-tool" class="tool-section active">
-        <h3>💰 روزانہ کا خرچہ اور آمدنی ٹریکر</h3>
-        <div class="balance-card">
-            <span>موجودہ بقایا رقم</span>
-            <h1 id="balance">0 روپے</h1>
-        </div>
-        <div class="summary-grid">
-            <div class="summary-box">کل آمدنی<br><strong id="income" style="color:#27ae60; font-size:20px;">0</strong></div>
-            <div class="summary-box">کل خرچہ<br><strong id="expense" style="color:#c0392b; font-size:20px;">0</strong></div>
-        </div>
-        <input type="text" id="text" placeholder="تفصیل لکھیں (مثلاً: راشن، بل، تنخواہ)">
-        <input type="number" id="amount" placeholder="رقم درج کریں">
-        <select id="type">
-            <option value="expense">خرچہ (-)</option>
-            <option value="income">آمدنی (+)</option>
-        </select>
-        <button class="action-btn" onclick="addTransaction()">حساب محفوظ کریں</button>
-        <ul id="list"></ul>
-    </div>
+<!-- یہاں https://google.com کی جگہ اپنا Adsterra لنک لگائیں -->
+<a href="https://google.com" target="_blank" class="ad">🎁 خصوصی آفر دیکھیں (Adsterra Link)</a>
 
-    <div id="age-tool" class="tool-section">
-        <h3>🎂 اپنی درست عمر معلوم کریں</h3>
-        <input type="date" id="dob">
-        <button class="action-btn" onclick="calculateAge()">عمر معلوم کریں</button>
-        <div id="age-result" class="result-box"></div>
-    </div>
-
-    <div id="percent-tool" class="tool-section">
-        <h3>📊 فیصد (Percentage) کیلکولیٹر</h3>
-        <input type="number" id="total-marks" placeholder="کل نمبر یا کل رقم (مثلاً: 1100)">
-        <input type="number" id="obtained-marks" placeholder="حاصل کردہ نمبر (مثلاً: 850)">
-        <button class="action-btn" onclick="calculatePercent()">فیصد نکالیں</button>
-        <div id="percent-result" class="result-box"></div>
-    </div>
-
-    <div id="loan-tool" class="tool-section">
-        <h3>🏦 ماہانہ قسط (Loan EMI) کیلکولیٹر</h3>
-        <input type="number" id="loan-amount" placeholder="قرض کی کل رقم (مثلاً: 100000)">
-        <input type="number" id="interest-rate" placeholder="سالانہ شرح سود % (اگر نہیں تو 0 لکھیں)">
-        <input type="number" id="loan-months" placeholder="مہینوں کی تعداد (مثلاً: 12)">
-        <button class="action-btn" onclick="calculateLoan()">ماہانہ قسط معلوم کریں</button>
-        <div id="loan-result" class="result-box"></div>
-    </div>
-
-    <a href="APNA_ADSTERRA_DIRECT_LINK_YAHAN_DALAIN" target="_blank" class="direct-link-btn">
-        🎁 خصوصی انعام اور آفر حاصل کریں (Click Here)
-    </a>
+<div id="t1">
+<h3>بقایا: <span id="b">0</span> روپے</h3>
+<input type="text" id="txt" placeholder="تفصیل">
+<input type="number" id="amt" placeholder="رقم">
+<select id="tp"><option value="exp">خرچہ (-)</option><option value="inc">آمدنی (+)</option></select>
+<button class="btn" onclick="add()">شامل کریں</button>
+<ul id="l" style="padding:0;list-style:none"></ul>
 </div>
 
-<div class="ad-slot">
-    <!-- یہاں Adsterra کا بینر کوڈ 2 لگائیں -->
-    <span>[ اشتہار نمبر 2 - یہاں Adsterra بینر کوڈ لگائیں ]</span>
+<div id="t2" style="display:none">
+<h3>عمر معلوم کریں</h3>
+<input type="date" id="dob">
+<button class="btn" onclick="age()">عمر نکالیں</button>
+<h4 id="ares"></h4>
+</div>
+
+<div id="t3" style="display:none">
+<h3>فیصد (%) معلوم کریں</h3>
+<input type="number" id="tot" placeholder="کل نمبر">
+<input type="number" id="obt" placeholder="حاصل نمبر">
+<button class="btn" onclick="pct()">فیصد نکالیں</button>
+<h4 id="pres"></h4>
+</div>
 </div>
 
 <script>
-    function openTool(toolId, btn) {
-        document.querySelectorAll('.tool-section').forEach(s => s.classList.remove('active'));
-        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
-        document.getElementById(toolId).classList.add('active');
-        btn.classList.add('active');
-    }
-
-    let transactions = JSON.parse(localStorage.getItem('myUrduTransactions')) || [];
-    function updateUI() {
-        const list = document.getElementById('list');
-        list.innerHTML = '';
-        let total = 0, inc = 0, exp = 0;
-        transactions.forEach((t, i) => {
-            if (t.type === 'income') { total += t.amount; inc += t.amount; }
-            else { total -= t.amount; exp += t.amount; }
-            list.innerHTML += `<li><span><strong>${t.text}</strong> (${t.type === 'income' ? '+' : '-'}${t.amount})</span>
-            <button class="del-btn" onclick="deleteTransaction(${i})">حذف</button></li>`;
-        });
-        document.getElementById('balance').innerText = `${total} روپے`;
-        document.getElementById('income').innerText = inc;
-        document.getElementById('expense').innerText = exp;
-        localStorage.setItem('myUrduTransactions', JSON.stringify(transactions));
-    }
-    function addTransaction() {
-        const text = document.getElementById('text').value.trim();
-        const amount = parseFloat(document.getElementById('amount').value);
-        const type = document.getElementById('type').value;
-        if (!text || isNaN(amount) || amount <= 0) return alert('صحیح تفصیل اور رقم لکھیں!');
-        transactions.push({ text, amount, type });
-        document.getElementById('text').value = '';
-        document.getElementById('amount').value = '';
-        updateUI();
-    }
-    function deleteTransaction(i) { transactions.splice(i, 1); updateUI(); }
-    updateUI();
-
-    function calculateAge() {
-        const dob = new Date(document.getElementById('dob').value);
-        if (isNaN(dob)) return alert('تاریخِ پیدائش منتخب کریں');
-        const today = new Date();
-        let y = today.getFullYear() - dob.getFullYear(), m = today.getMonth() - dob.getMonth(), d = today.getDate() - dob.getDate();
-        if (d < 0) { m--; d += 30; }
-        if (m < 0) { y--; m += 12; }
-        const res = document.getElementById('age-result');
-        res.style.display = 'block';
-        res.innerText = `آپ کی عمر: ${y} سال، ${m} مہینے، اور ${d} دن ہے`;
-    }
-
-    function calculatePercent() {
-        const t = parseFloat(document.getElementById('total-marks').value), o = parseFloat(document.getElementById('obtained-marks').value);
-        if (isNaN(t) || isNaN(o) || t <= 0) return alert('صحیح نمبر درج کریں');
-        const res = document.getElementById('percent-result');
-        res.style.display = 'block';
-        res.innerText = `نتیجہ: ${((o / t) * 100).toFixed(2)}%`;
-    }
-
-    function calculateLoan() {
-        const p = parseFloat(document.getElementById('loan-amount').value), rate = parseFloat(document.getElementById('interest-rate').value) || 0, n = parseFloat(document.getElementById('loan-months').value);
-        if (isNaN(p) || isNaN(n) || p <= 0 || n <= 0) return alert('صحیح معلومات درج کریں');
-        let emi = rate === 0 ? p / n : (p * ((rate / 12) / 100) * Math.pow(1 + ((rate / 12) / 100), n)) / (Math.pow(1 + ((rate / 12) / 100), n) - 1);
-        const res = document.getElementById('loan-result');
-        res.style.display = 'block';
-        res.innerText = `آپ کی ماہانہ قسط: ${Math.round(emi)} روپے`;
-    }
+function sw(id){['t1','t2','t3'].forEach(x=>document.getElementById(x).style.display=x==id?'block':'none')}
+let d=JSON.parse(localStorage.getItem('kh'))||[];
+function show(){let l=document.getElementById('l'),t=0;l.innerHTML='';d.forEach((x,i)=>{t+=x.tp=='inc'?x.a:-x.a;l.innerHTML+=`<li>${x.t}: ${x.a} <button onclick="del(${i})">X</button></li>`});document.getElementById('b').innerText=t;localStorage.setItem('kh',JSON.stringify(d))}
+function add(){let t=document.getElementById('txt').value,a=+document.getElementById('amt').value,tp=document.getElementById('tp').value;if(!t||a<=0)return;d.push({t,a,tp});show()}
+function del(i){d.splice(i,1);show()}show();
+function age(){let b=new Date(document.getElementById('dob').value);if(isNaN(b))return;let y=new Date().getFullYear()-b.getFullYear();document.getElementById('ares').innerText="عمر: "+y+" سال"}
+function pct(){let t=+document.getElementById('tot').value,o=+document.getElementById('obt').value;if(t>0)document.getElementById('pres').innerText=((o/t)*100).toFixed(2)+"%"}
 </script>
 </body>
 </html>
